@@ -1,0 +1,1 @@
+Coloque aqui as fotos (ex.: mirante.jpg) e use "fotos/mirante.jpg" no conteudo.js.

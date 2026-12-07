@@ -6,129 +6,10 @@
 <title>Kemmy & Vitor 💌 os nossos 10 momentos</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --rosa:#ff6fa5; --rosa-claro:#ffd6e7; --creme:#fff7f2; --vinho:#7a1f45;
-    --girassol:#ffc531; --lilas:#c9b6ff; --texto:#4a2a3a; --sombra:0 10px 30px rgba(122,31,69,.15);
-  }
-  *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{margin:0;font-family:Nunito,system-ui,sans-serif;color:var(--texto);
-    background:var(--creme) radial-gradient(circle at 20% 10%,#ffe3ef 0,transparent 40%),
-      radial-gradient(circle at 80% 60%,#fff0c9 0,transparent 35%);
-    background-attachment:fixed;overflow-x:hidden}
-  .hand{font-family:Caveat,cursive}
-
-  /* corações caindo */
-  .chuva{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
-  .chuva span{position:absolute;top:-40px;animation:cair linear infinite;opacity:.55}
-  @keyframes cair{to{transform:translateY(110vh) rotate(360deg)}}
-  @media (prefers-reduced-motion:reduce){.chuva{display:none}}
-
-  /* capa / envelope */
-  .capa{position:fixed;inset:0;z-index:50;display:grid;place-items:center;
-    background:linear-gradient(160deg,#ffd6e7,#ffeef5 50%,#fff3d6);transition:opacity .8s,visibility .8s}
-  .capa.aberta{opacity:0;visibility:hidden}
-  .envelope{width:min(340px,82vw);aspect-ratio:3/2;position:relative;cursor:pointer;
-    background:#ff8fb8;border-radius:10px;box-shadow:var(--sombra);transition:transform .25s}
-  .envelope:hover{transform:translateY(-4px) rotate(-1deg)}
-  .envelope:active{transform:scale(.97)}
-  .envelope::before{content:"";position:absolute;inset:0;border-radius:10px;
-    background:linear-gradient(to bottom right,transparent 49.5%,#ff7aa9 50%) left/50% 100% no-repeat,
-               linear-gradient(to bottom left,transparent 49.5%,#ff7aa9 50%) right/50% 100% no-repeat}
-  .aba{position:absolute;top:0;left:0;right:0;height:60%;background:#ff6fa5;
-    clip-path:polygon(0 0,100% 0,50% 100%);border-radius:10px 10px 0 0;transform-origin:top;transition:transform .6s}
-  .selo{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);font-size:44px;
-    filter:drop-shadow(0 3px 4px rgba(0,0,0,.2));animation:pulsa 1.4s ease-in-out infinite}
-  @keyframes pulsa{50%{transform:translate(-50%,-50%) scale(1.15)}}
-  .capa p{text-align:center;margin-top:24px;font-size:28px;color:var(--vinho)}
-  .capa small{display:block;font-family:Nunito;font-size:14px;opacity:.7;margin-top:4px}
-
-  main{position:relative;z-index:1;max-width:860px;margin:0 auto;padding:0 20px 80px}
-
-  header.hero{text-align:center;padding:80px 0 40px}
-  .hero h1{font-family:Caveat,cursive;font-size:clamp(52px,11vw,96px);margin:0;color:var(--rosa);
-    text-shadow:3px 3px 0 #fff,6px 6px 0 var(--rosa-claro);line-height:1}
-  .hero .sub{font-size:20px;margin:14px auto 0;max-width:520px}
-  .contador{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:28px}
-  .contador div{background:#fff;border-radius:18px;padding:12px 18px;box-shadow:var(--sombra);min-width:110px}
-  .contador b{display:block;font-size:28px;color:var(--rosa);font-variant-numeric:tabular-nums}
-  .contador span{font-size:13px;opacity:.75}
-  .seta{display:inline-block;margin-top:36px;font-size:30px;animation:quica 1.6s infinite;text-decoration:none}
-  @keyframes quica{50%{transform:translateY(8px)}}
-
-  h2.sec{font-family:Caveat,cursive;font-size:48px;text-align:center;color:var(--vinho);margin:70px 0 10px}
-  h2.sec + p.dica{text-align:center;margin:0 0 30px;opacity:.75}
-
-  /* linha do tempo de momentos */
-  .momentos{position:relative;padding-left:0}
-  .momento{position:relative;background:#fff;border-radius:22px;padding:26px 26px 22px;margin:0 0 34px;
-    box-shadow:var(--sombra);border:2px dashed var(--rosa-claro);
-    opacity:0;transform:translateY(30px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
-  .momento.visivel{opacity:1;transform:none}
-  .momento:nth-child(odd){rotate:-.6deg}.momento:nth-child(even){rotate:.6deg}
-  .num{position:absolute;top:-22px;left:22px;width:52px;height:52px;border-radius:50%;
-    background:var(--rosa);color:#fff;display:grid;place-items:center;font-weight:800;font-size:20px;
-    box-shadow:0 4px 0 var(--vinho)}
-  .momento.ouro .num{background:var(--girassol);color:var(--vinho)}
-  .fita{position:absolute;top:-12px;right:24px;width:90px;height:26px;background:rgba(255,197,49,.55);rotate:4deg}
-  .meta{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--rosa);font-weight:800;margin:12px 0 4px}
-  .momento h3{font-family:Caveat,cursive;font-size:34px;margin:0 0 6px;color:var(--vinho);line-height:1.05}
-  .lugar{font-size:14px;opacity:.75;margin-bottom:12px}
-  .momento p{line-height:1.6;margin:8px 0}
-  .fala{font-family:Caveat,cursive;font-size:26px;background:var(--rosa-claro);border-radius:16px 16px 16px 4px;
-    padding:10px 16px;margin:14px 0;display:inline-block;color:var(--vinho)}
-  .fala.dele{background:#e6e0ff;border-radius:16px 16px 4px 16px}
-  .fala small{font-family:Nunito;font-size:12px;opacity:.6;display:block}
-  details{margin-top:10px}
-  summary{cursor:pointer;font-weight:800;color:var(--rosa);list-style:none;user-select:none}
-  summary::before{content:"💗 ";}
-  details[open] summary::before{content:"💞 ";}
-  .curtir{float:right;border:0;background:none;font-size:26px;cursor:pointer;transition:transform .2s}
-  .curtir:hover{transform:scale(1.2)}.curtir:active{transform:scale(.9)}
-  .curtir.on{animation:pop .4s}
-  @keyframes pop{50%{transform:scale(1.5)}}
-
-  /* polaroid de "foto que ainda falta" */
-  .polaroid{background:#fff;padding:14px 14px 40px;box-shadow:var(--sombra);rotate:-3deg;width:240px;margin:20px auto;text-align:center}
-  .polaroid .ft{aspect-ratio:1;background:repeating-linear-gradient(45deg,#ffe3ef,#ffe3ef 10px,#fff 10px,#fff 20px);
-    display:grid;place-items:center;font-size:54px}
-  .polaroid .hand{font-size:22px;margin-top:10px;display:block}
-
-  /* mapa */
-  .mapa{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
-  .pin{background:#fff;border-radius:999px;padding:8px 14px;box-shadow:var(--sombra);font-weight:600}
-  .pin b{color:var(--rosa)}
-
-  /* piadas */
-  .piadas{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
-  .piada{border:0;cursor:pointer;font:inherit;font-weight:800;padding:10px 16px;border-radius:14px;
-    background:var(--girassol);color:var(--vinho);box-shadow:0 4px 0 #d59a00;transition:transform .15s}
-  .piada:nth-child(3n){background:var(--lilas);box-shadow:0 4px 0 #8f78d9}
-  .piada:nth-child(3n+1){background:var(--rosa-claro);box-shadow:0 4px 0 #ff9cc2}
-  .piada:hover{transform:translateY(-2px) rotate(-2deg)}
-  .piada:active{transform:translateY(2px);box-shadow:none}
-  .balao{min-height:64px;text-align:center;margin-top:18px;font-family:Caveat,cursive;font-size:28px;color:var(--vinho)}
-
-  /* honrosas */
-  .honrosas{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
-  .bilhete{background:#fffbe8;padding:16px;border-radius:4px;box-shadow:var(--sombra);font-size:15px;line-height:1.5}
-  .bilhete:nth-child(odd){rotate:-1.5deg}.bilhete:nth-child(even){rotate:1.2deg}
-  .bilhete b{display:block;color:var(--rosa);font-size:13px;margin-bottom:4px}
-
-  .final{text-align:center;margin-top:80px}
-  .final h2{font-family:Caveat,cursive;font-size:58px;color:var(--rosa);margin:0}
-  .botao{display:inline-block;margin-top:20px;border:0;cursor:pointer;font:800 18px Nunito;color:#fff;
-    background:var(--rosa);padding:14px 26px;border-radius:999px;box-shadow:0 5px 0 var(--vinho);transition:transform .15s}
-  .botao:hover{transform:translateY(-2px)}.botao:active{transform:translateY(3px);box-shadow:0 2px 0 var(--vinho)}
-  footer{text-align:center;opacity:.6;font-size:13px;margin-top:60px}
-  .marquee{overflow:hidden;white-space:nowrap;background:var(--rosa);color:#fff;font-weight:800;padding:8px 0;position:relative;z-index:1}
-  .marquee div{display:inline-block;animation:corre 28s linear infinite}
-  @keyframes corre{to{transform:translateX(-50%)}}
-</style>
+<link rel="stylesheet" href="estilo.css">
 </head>
 <body>
-
+<!-- Os textos ficam em conteudo.js e as cores em estilo.css. Este arquivo só monta a página. -->
 <div class="chuva" id="chuva" aria-hidden="true"></div>
 
 <div class="capa" id="capa">
@@ -136,51 +17,31 @@
     <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Abrir a carta">
       <div class="aba"></div><div class="selo">💌</div>
     </div>
-    <p class="hand">Pra Kemmy, do nerdasso de ti<small>(toca no envelope)</small></p>
+    <p class="hand"><span id="capaTitulo"></span><small id="capaDica"></small></p>
   </div>
 </div>
 
-<div class="marquee" aria-hidden="true"><div>
-  💗 Kemmy & Vitor · dupla sertaneja · negrões não choram · ibira quem o diga · panela velha faz comida boa · nerdasso de ti · a the best · 🌻 💗 Kemmy & Vitor · dupla sertaneja · negrões não choram · ibira quem o diga · panela velha faz comida boa · nerdasso de ti · a the best · 🌻&nbsp;
-</div></div>
+<div class="marquee" aria-hidden="true"><div id="faixa"></div></div>
 
 <main>
   <header class="hero">
-    <h1>Kemmy &amp; Vitor</h1>
-    <p class="sub">Os nossos <b>10 momentos</b> favoritos, tirados de mais de 100 mil mensagens.<br>Sim, isso é brega. Sim, foi de propósito. 🌻</p>
-    <div class="contador">
-      <div><b id="dias">—</b><span>dias desde o MASP</span></div>
-      <div><b id="beijo">—</b><span>dias desde o mirante</span></div>
-      <div><b>~69 mil</b><span>mensagens trocadas</span></div>
-      <div><b>~170</b><span>"beijo" escrito</span></div>
-    </div>
+    <h1 id="titulo"></h1>
+    <p class="sub" id="subtitulo"></p>
+    <div class="contador" id="contadores"></div>
     <a class="seta" href="#momentos" aria-label="Descer">⬇️</a>
   </header>
 
-  <h2 class="sec" id="momentos">Os 10 momentos</h2>
+  <h2 class="sec" id="momentos">Os <span id="qtd"></span> momentos</h2>
   <p class="dica">clica em "o resto da história" pra ver o antes e o depois 💞</p>
-
   <section class="momentos" id="lista"></section>
 
   <h2 class="sec">A foto que ainda falta</h2>
   <p class="dica">no dia 22/11 a gente percebeu que nunca tirou uma foto juntos…</p>
-  <div class="polaroid"><div class="ft">📸</div><span class="hand">nós dois · em breve</span></div>
-  <p style="text-align:center" class="hand"><span style="font-size:24px">"A gente tem tudo isso na memória... É oq importa!!" — Kemmy</span></p>
+  <div class="polaroid"><div class="ft" id="fotoJuntos">📸</div><span class="hand" id="fotoLegenda"></span></div>
+  <p style="text-align:center" class="hand"><span style="font-size:24px" id="fotoFrase"></span></p>
 
   <h2 class="sec">O nosso mapa</h2>
-  <div class="mapa">
-    <span class="pin"><b>10/07</b> parque perto do MASP</span>
-    <span class="pin"><b>30/08</b> Museu do Ipiranga</span>
-    <span class="pin"><b>04/09</b> o mirante enfeitiçado</span>
-    <span class="pin"><b>?</b> banco do lago do Ibira</span>
-    <span class="pin"><b>11/09</b> Itaim</span>
-    <span class="pin"><b>19/09</b> Ibirapuera + Girafas</span>
-    <span class="pin"><b>09/10</b> Faria Lima</span>
-    <span class="pin"><b>12/10</b> Aquário</span>
-    <span class="pin"><b>01/11</b> piquenique</span>
-    <span class="pin"><b>07 e 21/11</b> cinema</span>
-    <span class="pin"><b>sempre</b> Chácara Klabin 🚇</span>
-  </div>
+  <div class="mapa" id="mapa"></div>
 
   <h2 class="sec">Piadas internas</h2>
   <p class="dica">aperta uma</p>
@@ -191,126 +52,55 @@
   <div class="honrosas" id="honrosas"></div>
 
   <div class="final">
-    <h2>e a história continua…</h2>
-    <p>obrigado por ser a the best. 🌻</p>
-    <button class="botao" id="explode">clica se você também gosta de mim</button>
+    <h2 id="finalTitulo"></h2>
+    <p id="finalTexto"></p>
+    <button class="botao" id="explode"></button>
   </div>
-  <footer>feito com muito amor e zero vergonha · Vitor · 2026</footer>
+  <footer id="rodape"></footer>
 </main>
 
+<script src="conteudo.js"></script>
 <script>
-const M = [
- {n:1,ouro:true,data:"sexta, 04/09",titulo:"O primeiro beijo no mirante enfeitiçado",lugar:"📍 metrô Brigadeiro → mirante do Ipiranga",
-  resumo:"Você chegou triste por causa do Espro, eu passei o dia tentando te animar (e errei o caminho). No mirante você deitou a cabeça no meu ombro… e me deu um selinho. Eu virei estátua.",
-  fala:["Eu nem lembro a data do meu término. Mas lembro a data do nosso primeiro beijo.","Kemmy, 27/11"],
-  resto:"Na véspera você ainda falava dos \"mil poréns\". À noite você foi encontrar o pessoal do teatro e não parou de sorrir, contando pra todo mundo. Semanas depois você confessou: \"Eu que te beijei, no dia 04/09\"… e que, depois daquele dia, teve certeza de que gostava de mim. Aquele mirante é enfeitiçado mesmo."},
- {n:2,ouro:true,data:"27 → 30/08",titulo:"Quando o \"fora\" virou \"eu também\"",lugar:"📍 WhatsApp com 1% de bateria → Museu do Ipiranga",
-  resumo:"Eu tinha me declarado e levado o famoso \"guarda essa pra sua futura girlfriend de humanas\". Numa quinta, com o celular morrendo, você admitiu que tinha ficado paralisada depois da nossa despedida no metrô.",
-  fala:["Eu também senti algo, mas que droga, eu não posso ser idiota","Kemmy, 27/08"],
-  resto:"No sábado a gente trocou as histórias das nossas famílias e percebeu como somos parecidos. No domingo eu acordei às 4h com medo de perder a hora. Passamos o dia no Ipiranga e, na despedida, você me abraçou mais uma vez com os olhos marejados. Você negou (\"negrões não choram\"), mas depois escreveu: \"Eu não me arrependo de nada, Vitor!!! …De ter saído com você.\""},
- {n:3,ouro:true,data:"domingo, 01/11",titulo:"Os seus 20 anos: piquenique, colar e grama",lugar:"📍 Chácara Klabin → piquenique no parque",
-  resumo:"Eu fiz uma lista de piquenique gigante e você achou exagero (e quis rachar, claro). Teve o colar que você adivinhou antes da hora, você de vestido azul, e o melhor momento: nós dois deitados na grama.",
-  fala:["Sempre que eu usar aquele vestido azul, vou lembrar de você","Kemmy, 12/11"],
-  resto:"Na véspera você lembrou: \"Lembra de quando eu não parei de falar na primeira vez que a gente se beijou? E você me beijou.\" Depois do dia você me chamou de atencioso e cuidadoso. E no cinema de 21/11 você foi com o colar. 🥹"},
- {n:4,data:"segunda, 12/10 (feriado)",titulo:"Show sertanejo Kemmy & Vitor no Aquário",lugar:"📍 Alto do Ipiranga → Aquário de SP",
-  resumo:"O museu estava fechado, então a gente improvisou o aquário. Foi o nosso primeiro dia inteiro juntos: lontras, você insistindo em rachar o almoço e abraço atrás de abraço.",
-  fala:["Cara eu TO APAIXONADO KKKKKK / Por ti","Vitor, 12/10",true],
-  resto:"Na véspera você contou que o seu pai tinha te dado um \"bolo\"… e eu entendi que era bolo de comer. À noite você escreveu: \"já tô sentindo falta de te abraçar. Te abracei tanto, pq sabia que ia ficar sentindo falta disso.\""},
- {n:5,data:"domingo, 29/11",titulo:"O domingo do papel",lugar:"📍 Chácara Klabin",
-  resumo:"A semana inteira contando os dias. Meu metrô ficou lento e você me esperou \"perto do banheiro\". Eu te entreguei um papel com tudo que eu sinto, e tudo nele é verdade.",
-  fala:["Queria que o dia fosse mais longo, só pra mim poder ficar mais tempo contigo","Kemmy, 29/11"],
-  resto:"Quando eu perguntei o que você sente por mim, veio: \"eu me sinto acolhida por você, me sinto ouvida e vista\". E aí eu falei que você pisca com sutileza, tipo um ease in num slide. (Bônus: minha mãe cheirou minha boca achando que eu tava bêbado, e um teclado caiu do nada no meu pé no ônibus.)"},
- {n:6,data:"sexta, 11/09",titulo:"\"Não quero largar a mão desse menino\"",lugar:"📍 Itaim, perto do meu trabalho",
-  resumo:"Eu com o ombro deslocado e o seu chaveiro de girassol na carteira; você saindo do Espro com o pão de mel que prometeu. Teve beijos, e um beijo no metrô sem aviso prévio.",
-  fala:["não quero largar a mão desse menino nunca mais","Kemmy, 11/09"],
-  resto:"À noite você contou dos medos, de estar indo rápido e do término que ainda não estava resolvido, e disse que eu deveria conhecer outras pessoas. Eu disse que não queria, que esperar vale a pena. Você respondeu: \"ninguém nunca me beijou desse jeito… com tanto carinho e também respeito\". Combinamos ir sem pressa."},
- {n:7,data:"sexta, 09/10",titulo:"\"Fica parado em frente à empresa\"",lugar:"📍 Faria Lima → metrô",
-  resumo:"Você saiu do Espro e pegou um Uber só pra não me deixar esperando. Foi 1h30 juntos, e no meio disso escapou o primeiro \"te amo\", o famoso \"ti love\".",
-  fala:["fiquei nervosa, feliz e ao mesmo tempo tipo: 'mdssss, será que ele tá falando sério?'","Kemmy, 10/10"],
-  resto:"Na madrugada anterior você teve medo e pensou em recuar, mas disse: \"Quando eu te vejo pessoalmente esqueço tudo.\" E sim, era sério. O \"eu te amo\" com todas as letras veio no cinema de 07/11, quando você me beijou tanto que eu esqueci o discurso que tinha preparado."},
- {n:8,data:"14 → 15/11",titulo:"A tempestade, e a gente não soltou a mão",lugar:"📍 véspera do seu ENEM",
-  resumo:"Um dia pesado em casa, você chorando no banheiro e me pedindo pra me afastar \"pra me proteger de você\". Eu não aceitei.",
-  fala:["seu abraço me deixaria totalmente 'recarregada'","Kemmy, 15/11"],
-  resto:"Você disse que era uma crise de ansiedade, pediu desculpas e agradeceu a paciência. No dia seguinte, ainda com vergonha, ouviu de mim: \"vou estar ali, na plateia… aplaudindo vc a cada metro percorrido\". E você fechou com: \"Panela velha faz comida boa.\" 🍲"},
- {n:9,data:"25 → 26/10",titulo:"A primeira briga e o \"é claro que eu quero\"",lugar:"📍 WhatsApp, você no ônibus",
-  resumo:"A eleição virou o nosso medo, a tal teoria do abacaxi. Você segurando o choro no ônibus, eu mandando um textão dizendo que vejo futuro com você.",
-  fala:["vc quer tar comigo? — É claro que eu quero","Vitor & Kemmy, 26/10"],
-  resto:"Você tinha dito antes: \"O amor é uma construção.\" Depois da paz, você confessou que dormiu pra fugir dos pensamentos, e eu que comi um pote inteiro de sorvete gripado. Na mesma noite a gente falou de Hora de Aventura, Lego e Barbie, e você disse: \"Eu me sinto feliz 'o tempo todo' quando eu tô contigo.\""},
- {n:10,data:"21 → 22/11",titulo:"Cinema, colar e a foto que falta",lugar:"📍 Chácara Klabin → cinema",
-  resumo:"Você perdeu o metrô correndo na escada e eu esperei. No filme eu comentei tudo e roí as unhas. Teve beijo no cinema e no metrô, e um \"te amo\" no seu ouvido mais de duas vezes.",
-  fala:["você me passa a sensação de segurança","Kemmy, 24/11"],
-  resto:"No dia seguinte eu contei que estava lendo as nossas mais de 100 mil mensagens, e a gente percebeu que nunca tirou uma foto juntos. Você disse que queria \"passar 1 dia inteiro contigo literalmente\". Este site nasceu daí. 💌"}
-];
+const C = CONTEUDO, $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const dias = d => Math.floor((Date.now()-new Date(d+'T00:00:00'))/864e5);
 
-const P = {
- "nerdasso de ti":"o seu apelido oficial pra mim 🤓",
- "namorada de humanas":"\"guarda essa pra sua futura girlfriend de humanas\"… acabou que ela é você 😏",
- "negrões não choram":"(choram sim, no Ipiranga, de olho marejado)",
- "dupla sertaneja":"Kemily e Vitor, Vitor e Kemily 🎤🎸",
- "sonserino":"sonso = sonserino, segundo a ciência da Kemmy",
- "o carnívoro":"\"a carne não pode cair no prato do carnívoro\" 🥩",
- "o espanhol":"a indireta que te entregou que eu tava interessado",
- "Ibira quem o diga":"sem comentários 🙊",
- "jacaré":"\"quem morde sou eu\" 🐊",
- "urso":"o abraço forte do primeiro dia 🐻",
- "abacaxi":"\"Eu não detesto abacaxi!!\" 🍍",
- "the best":"\"você conheceu a the best\" — conheci mesmo",
- "podcast":"os meus áudios de 8 minutos 🎙️",
- "panela velha":"faz comida boa 🍲",
- "cantadas discretas":"o print que você nunca vai me deixar esquecer 💀",
- "catapimbas":"palavra oficial de declarações sérias"
-};
+$('capaTitulo').textContent = C.capa.titulo; $('capaDica').textContent = C.capa.dica;
+$('faixa').textContent = (C.faixa+'   ').repeat(2);
+$('titulo').textContent = C.titulo; $('subtitulo').innerHTML = C.subtitulo;
+document.title = C.titulo + ' 💌';
+$('contadores').innerHTML = C.contadores.map(c=>`<div><b>${c.desde?dias(c.desde):esc(c.valor)}</b><span>${esc(c.legenda)}</span></div>`).join('');
+$('qtd').textContent = C.momentos.length;
 
-const H = [
- ["02–03/09","Eu humilhado no Espro, e você de escudo: \"Você não deve (nunca) abaixar a cabeça pra ninguém\""],
- ["13/09","\"O sentimento tá ficando sério\", e você prometeu me escrever uma carta"],
- ["19/09","Ibira e Girafas. \"Não somos namorados, mas também não somos apenas amigos\""],
- ["25/09","Eu triste do nada, e você: \"Eu te acho muito foda!\""],
- ["01/10","\"Você cuida de mim silenciosamente, garoto\""],
- ["18/10","Você dormiu dois dias com o meu suéter até o cheiro sumir"],
- ["20/10","Eu tartaruga de ponta-cabeça, e você: \"não vou sossegar até você ficar bem\""],
- ["24/10","\"Eu provavelmente choraria muito se você me pedisse em namoro\""],
- ["11/11","\"Tá me pedindo em namoro pelo wpp!\", e você mais inclinada pro sim"],
- ["16/11","O dia do vazamento: você virou o meu ponto seguro"],
- ["27/11","\"Eu também namoraria você\""]
-];
-
-const esc = s => s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
-document.getElementById('lista').innerHTML = M.map(m=>`
- <article class="momento${m.ouro?' ouro':''}">
-  <div class="num">${m.n}</div><div class="fita"></div>
-  <button class="curtir" aria-label="curtir momento ${m.n}">🤍</button>
-  <div class="meta">${m.data}</div>
+$('lista').innerHTML = C.momentos.map((m,i)=>`
+ <article class="momento${m.destaque?' ouro':''}">
+  <div class="num">${i+1}</div><div class="fita"></div>
+  <button class="curtir" aria-label="curtir momento ${i+1}">🤍</button>
+  <div class="meta">${esc(m.data)}</div>
   <h3>${esc(m.titulo)}</h3>
-  <div class="lugar">${m.lugar}</div>
+  <div class="lugar">${esc(m.lugar)}</div>
+  ${m.foto?`<img class="foto" src="${esc(m.foto)}" alt="" loading="lazy">`:''}
   <p>${esc(m.resumo)}</p>
-  <div class="fala${m.fala[2]?' dele':''}">“${esc(m.fala[0])}”<small>— ${m.fala[1]}</small></div>
-  <details><summary>o resto da história</summary><p>${esc(m.resto)}</p></details>
+  ${m.fala?`<div class="fala${m.quem==='eu'?' dele':''}">“${esc(m.fala)}”<small>— ${esc(m.quemFalou)}</small></div>`:''}
+  ${m.resto?`<details><summary>o resto da história</summary><p>${esc(m.resto)}</p></details>`:''}
  </article>`).join('');
 
-document.getElementById('piadas').innerHTML = Object.keys(P).map(k=>`<button class="piada">${k}</button>`).join('');
-document.getElementById('piadas').addEventListener('click',e=>{
-  if(e.target.classList.contains('piada')) document.getElementById('balao').textContent = P[e.target.textContent];
-});
-document.getElementById('honrosas').innerHTML = H.map(h=>`<div class="bilhete"><b>${h[0]}</b>${esc(h[1])}</div>`).join('');
+if (C.fotoJuntos.arquivo) $('fotoJuntos').innerHTML = `<img src="${esc(C.fotoJuntos.arquivo)}" alt="nós dois" style="width:100%;height:100%;object-fit:cover">`;
+$('fotoLegenda').textContent = C.fotoJuntos.legenda; $('fotoFrase').textContent = C.fotoJuntos.frase;
+$('mapa').innerHTML = C.mapa.map(([d,l])=>`<span class="pin"><b>${esc(d)}</b> ${esc(l)}</span>`).join('');
+$('piadas').innerHTML = Object.keys(C.piadas).map(k=>`<button class="piada">${esc(k)}</button>`).join('');
+$('piadas').addEventListener('click',e=>{ if(e.target.classList.contains('piada')) $('balao').textContent = C.piadas[e.target.textContent]; });
+$('honrosas').innerHTML = C.honrosas.map(([d,t])=>`<div class="bilhete"><b>${esc(d)}</b>${esc(t)}</div>`).join('');
+$('finalTitulo').textContent = C.final.titulo; $('finalTexto').textContent = C.final.texto;
+$('explode').textContent = C.final.botao; $('rodape').textContent = C.rodape;
 
-// curtir
-document.getElementById('lista').addEventListener('click',e=>{
+$('lista').addEventListener('click',e=>{
   const b=e.target.closest('.curtir'); if(!b) return;
   b.textContent = b.textContent==='🤍'?'💗':'🤍'; b.classList.remove('on'); void b.offsetWidth; b.classList.add('on');
 });
-
-// contadores
-const dias = d => Math.floor((Date.now()-new Date(d))/864e5);
-document.getElementById('dias').textContent = dias('2026-07-10');
-document.getElementById('beijo').textContent = dias('2026-09-04');
-
-// revelar ao rolar
 const io = new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('visivel');io.unobserve(x.target)}}),{threshold:.15});
 document.querySelectorAll('.momento').forEach(el=>io.observe(el));
-
-// chuva de corações
-const chuva = document.getElementById('chuva');
+const chuva = $('chuva');
 function coracao(big){
   const s=document.createElement('span');
   s.textContent=['💗','💕','🌻','💖','✨'][Math.random()*5|0];
@@ -320,18 +110,12 @@ function coracao(big){
   chuva.appendChild(s); setTimeout(()=>s.remove(),14000);
 }
 setInterval(()=>coracao(false),900);
-
-// abrir envelope
-const capa=document.getElementById('capa'), env=document.getElementById('envelope');
+const capa=$('capa'), env=$('envelope');
 function abrir(){ env.querySelector('.aba').style.transform='rotateX(180deg)';
   setTimeout(()=>{capa.classList.add('aberta');for(let i=0;i<30;i++)setTimeout(()=>coracao(true),i*40)},500); }
 env.addEventListener('click',abrir);
 env.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')abrir()});
-
-document.getElementById('explode').addEventListener('click',e=>{
-  for(let i=0;i<60;i++)setTimeout(()=>coracao(true),i*25);
-  e.target.textContent='eu sabia 😌💗';
-});
+$('explode').addEventListener('click',e=>{ for(let i=0;i<60;i++)setTimeout(()=>coracao(true),i*25); e.target.textContent=C.final.botaoDepois; });
 </script>
 </body>
 </html>
