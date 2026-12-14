@@ -12,7 +12,7 @@ const CONTEUDO = {
   capa: { titulo: "Pra Kemmy, do nerdasso de ti", dica: "(toca no envelope)" },
 
   // ── FAIXA QUE CORRE NO TOPO ─────────────────────────────────────────
-  faixa: "💗 Kemmy & Vitor · dupla sertaneja · negrões não choram · ibira quem o diga · panela velha faz comida boa · nerdasso de ti · a the best · 🌻",
+  faixa: "💗 Kemmy & Vitor · dupla sertaneja · negrões não choram · ibira quem o diga · nerdasso de ti · a the best · 🌻",
 
   // ── TOPO ─────────────────────────────────────────────────────────────
   titulo: "Kemmy & Vitor",
@@ -112,7 +112,6 @@ const CONTEUDO = {
     "abacaxi": "\"Eu não detesto abacaxi!!\" 🍍",
     "the best": "\"você conheceu a the best\" — conheci mesmo",
     "podcast": "os meus áudios de 8 minutos 🎙️",
-    "panela velha": "faz comida boa 🍲",
     "cantadas discretas": "o print que você nunca vai me deixar esquecer 💀",
     "catapimbas": "palavra oficial de declarações sérias",
   },
