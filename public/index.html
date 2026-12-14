@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kemmy & Vitor 💌 os nossos 10 momentos</title>
+<title>Kemmy & Vitor 💌 os nossos momentos</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="estilo.css">
@@ -31,8 +31,8 @@
     <a class="seta" href="#momentos" aria-label="Descer">⬇️</a>
   </header>
 
-  <h2 class="sec" id="momentos">Os <span id="qtd"></span> momentos</h2>
-  <p class="dica">clica em "o resto da história" pra ver o antes e o depois 💞</p>
+  <h2 class="sec" id="momentos">Top <span id="qtd"></span> melhores momentos</h2>
+  <p class="dica">escreve o que a gente mais gostou daquele dia 💞 (fica salvo)</p>
   <section class="momentos" id="lista"></section>
 
   <h2 class="sec">A foto que ainda falta</h2>
@@ -48,7 +48,7 @@
   <div class="piadas" id="piadas"></div>
   <div class="balao" id="balao" aria-live="polite"></div>
 
-  <h2 class="sec">Menções honrosas</h2>
+  <h2 class="sec" id="honrosasTitulo">Menções honrosas</h2>
   <div class="honrosas" id="honrosas"></div>
 
   <div class="final">
@@ -78,11 +78,11 @@ $('lista').innerHTML = C.momentos.map((m,i)=>`
   <button class="curtir" aria-label="curtir momento ${i+1}">🤍</button>
   <div class="meta">${esc(m.data)}</div>
   <h3>${esc(m.titulo)}</h3>
-  <div class="lugar">${esc(m.lugar)}</div>
+  ${m.lugar?`<div class="lugar">${esc(m.lugar)}</div>`:''}
   ${m.foto?`<img class="foto" src="${esc(m.foto)}" alt="" loading="lazy">`:''}
   <p>${esc(m.resumo)}</p>
-  ${m.fala?`<div class="fala${m.quem==='eu'?' dele':''}">“${esc(m.fala)}”<small>— ${esc(m.quemFalou)}</small></div>`:''}
-  ${m.resto?`<details><summary>o resto da história</summary><p>${esc(m.resto)}</p></details>`:''}
+  <label class="nota-label" for="nota${i}">o que a gente mais gostou daquele dia</label>
+  <textarea class="nota" id="nota${i}" data-chave="nota:${esc(m.titulo)}" rows="3" placeholder="escreve aqui…"></textarea>
  </article>`).join('');
 
 if (C.fotoJuntos.arquivo) $('fotoJuntos').innerHTML = `<img src="${esc(C.fotoJuntos.arquivo)}" alt="nós dois" style="width:100%;height:100%;object-fit:cover">`;
@@ -90,7 +90,8 @@ $('fotoLegenda').textContent = C.fotoJuntos.legenda; $('fotoFrase').textContent 
 $('mapa').innerHTML = C.mapa.map(([d,l])=>`<span class="pin"><b>${esc(d)}</b> ${esc(l)}</span>`).join('');
 $('piadas').innerHTML = Object.keys(C.piadas).map(k=>`<button class="piada">${esc(k)}</button>`).join('');
 $('piadas').addEventListener('click',e=>{ if(e.target.classList.contains('piada')) $('balao').textContent = C.piadas[e.target.textContent]; });
-$('honrosas').innerHTML = C.honrosas.map(([d,t])=>`<div class="bilhete"><b>${esc(d)}</b>${esc(t)}</div>`).join('');
+$('honrosas').innerHTML = C.honrosas.map(([d,t])=>`<div class="bilhete">${d?`<b>${esc(d)}</b>`:''}${esc(t)}</div>`).join('');
+document.querySelectorAll('.nota').forEach(t=>{ t.value=localStorage.getItem(t.dataset.chave)||''; t.addEventListener('input',()=>localStorage.setItem(t.dataset.chave,t.value)); });
 $('finalTitulo').textContent = C.final.titulo; $('finalTexto').textContent = C.final.texto;
 $('explode').textContent = C.final.botao; $('rodape').textContent = C.rodape;
 

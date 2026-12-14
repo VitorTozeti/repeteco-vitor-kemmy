@@ -118,3 +118,6 @@
   .marquee div{display:inline-block;animation:corre 28s linear infinite}
   @keyframes corre{to{transform:translateX(-50%)}}
   .foto{width:100%;border-radius:14px;margin:6px 0 4px;box-shadow:var(--sombra)}
+  .nota-label{display:block;font-weight:800;color:var(--rosa);margin:14px 0 6px;font-size:14px}
+  .nota{width:100%;font:26px/1.3 Caveat,cursive;color:var(--vinho);background:var(--rosa-claro);border:0;border-radius:16px;padding:10px 16px;resize:vertical}
+  .nota:focus{outline:2px solid var(--rosa)}
